@@ -18,7 +18,7 @@ import {
   FolderOpen
 } from 'lucide-react';
 import { useForm, useFieldArray } from 'react-hook-form';
-import { generateResumePDF, ResumeData } from '../utils/pdfGenerator';
+import type { ResumeData } from '../utils/pdfGenerator';
 import TemplateSelector from './TemplateSelector';
 import ResumePreview from './ResumePreview';
 import ResumeImporter from './ResumeImporter';
@@ -94,7 +94,7 @@ const ResumeBuilder: React.FC = () => {
     }
   }, [reset]);
 
-  const onSubmit = (data: ResumeData) => {
+  const onSubmit = async (data: ResumeData) => {
     try {
       // Validate required fields
       if (!data.personalInfo.name || !data.personalInfo.email) {
@@ -102,6 +102,7 @@ const ResumeBuilder: React.FC = () => {
         return;
       }
       
+      const { generateResumePDF } = await import('../utils/pdfGenerator');
       generateResumePDF(data, selectedTemplate);
       localStorage.setItem('resumeData', JSON.stringify(data));
       toast.success('Resume generated successfully!');
